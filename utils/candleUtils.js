@@ -39,11 +39,13 @@ function isCandleClosed(candle, interval) {
 
   const candleDuration = getIntervalSeconds(interval);
   const currentTime = Math.floor(Date.now() / 1000);
+  const bufferSeconds = 5;
 
-  return currentTime >= candle.time + candleDuration;
+  return currentTime >= candle.time + candleDuration + bufferSeconds;
 }
 
-console.log(getIntervalSeconds("15min")); // 900
-console.log(getIntervalSeconds("1h"));    // 3600
+function getClosedCandles(candles, interval) {
+  return candles.filter((candle) => isCandleClosed(candle, interval));
+}
 
-module.exports = { getIntervalSeconds, isCandleClosed };
+module.exports = { getIntervalSeconds, isCandleClosed, getClosedCandles };

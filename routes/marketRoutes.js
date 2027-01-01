@@ -1,5 +1,6 @@
 const express = require("express");
 const { fetchCandles } = require("../services/marketDataService");
+const { getClosedCandles } = require("../utils/candleUtils");
 
 const router = express.Router();
 
@@ -25,11 +26,12 @@ router.get("/candles", async (req, res) => {
   const outputsize = rawOutputsize === undefined ? 100 : Number(rawOutputsize);
 
   try {
-    const candles = await fetchCandles({
+    const fetchedCandles = await fetchCandles({
       symbol,
       interval,
       outputsize,
     });
+    const candles = getClosedCandles(fetchedCandles, interval);
 
     return res.json({
       symbol: symbol.trim(),
